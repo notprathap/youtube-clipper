@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Clipper - Create Highlights</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 YouTube Video Clipper</h1>
+            <p class="subtitle">Create highlight reels from YouTube videos</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Video Input -->
+            <section class="card">
+                <h2>Step 1: Load Video</h2>
+                <div class="input-group">
+                    <label for="youtube-url">YouTube URL:</label>
+                    <div class="url-input-wrapper">
+                        <input
+                            type="text"
+                            id="youtube-url"
+                            placeholder="https://www.youtube.com/watch?v=..."
+                            class="url-input"
+                        >
+                        <button id="load-youtube" class="btn btn-primary">Load from YouTube</button>
+                    </div>
+                    <p class="help-text">Note: Due to CORS restrictions, YouTube downloading may not work for all videos. Use the file upload as an alternative.</p>
+                </div>
+
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="video-file">Upload Video File:</label>
+                    <div class="file-input-wrapper">
+                        <input
+                            type="file"
+                            id="video-file"
+                            accept="video/*"
+                            class="file-input"
+                        >
+                        <label for="video-file" class="file-label">
+                            <span class="file-icon">📁</span>
+                            <span class="file-text">Choose a video file</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="video-preview" class="video-preview hidden">
+                    <video id="preview-video" controls></video>
+                    <p class="video-info">Duration: <span id="video-duration">00:00:00</span></p>
+                </div>
+            </section>
+
+            <!-- Step 2: Define Clips -->
+            <section class="card">
+                <h2>Step 2: Define Clip Segments</h2>
+                <div id="clips-container">
+                    <div class="clip-item" data-clip-index="0">
+                        <div class="clip-header">
+                            <span class="clip-number">Clip 1</span>
+                            <button class="btn-remove" onclick="removeClip(0)">✕</button>
+                        </div>
+                        <div class="time-inputs">
+                            <div class="time-input-group">
+                                <label>Start Time:</label>
+                                <input
+                                    type="text"
+                                    class="time-input"
+                                    placeholder="00:00:00"
+                                    pattern="[0-9]{2}:[0-9]{2}:[0-9]{2}"
+                                    data-clip-index="0"
+                                    data-type="start"
+                                >
+                            </div>
+                            <div class="time-input-group">
+                                <label>End Time:</label>
+                                <input
+                                    type="text"
+                                    class="time-input"
+                                    placeholder="00:00:10"
+                                    pattern="[0-9]{2}:[0-9]{2}:[0-9]{2}"
+                                    data-clip-index="0"
+                                    data-type="end"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="add-clip" class="btn btn-secondary">+ Add Another Clip</button>
+                <p class="help-text">Format: HH:MM:SS (e.g., 00:01:30 for 1 minute 30 seconds)</p>
+            </section>
+
+            <!-- Step 3: Process -->
+            <section class="card">
+                <h2>Step 3: Generate Highlight Video</h2>
+                <button id="process-video" class="btn btn-success btn-large" disabled>
+                    Create Highlight Reel
+                </button>
+
+                <div id="progress-section" class="progress-section hidden">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p id="progress-text" class="progress-text">Initializing...</p>
+                </div>
+
+                <div id="result-section" class="result-section hidden">
+                    <h3>Your Highlight Video is Ready!</h3>
+                    <video id="result-video" controls></video>
+                    <button id="download-video" class="btn btn-success">Download Video</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank">ffmpeg.wasm</a></p>
+            <p>All processing happens in your browser - no data is uploaded to any server</p>
+        </footer>
+    </div>
+
+    <!-- Load ffmpeg.wasm -->
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.7/dist/umd/ffmpeg.js"></script>
+    <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
